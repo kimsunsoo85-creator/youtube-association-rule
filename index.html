@@ -3,743 +3,825 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>유튜브 연관검색어 탐색기</title>
+
+<title>연관검색어 탐색기</title>
 
 <style>
+
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  font-family: "Noto Sans KR", Arial, sans-serif;
-  background: linear-gradient(135deg, #f5f7ff, #eef2ff);
-  color: #222;
+    margin: 0;
+    font-family: Arial, "Noto Sans KR", sans-serif;
+    background: #f5f7fb;
+    color: #222;
 }
 
 .container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 35px 20px 60px;
+    width: 92%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 0 80px;
 }
 
-header {
-  text-align: center;
-  margin-bottom: 30px;
+h1 {
+    text-align: center;
+    margin-bottom: 10px;
 }
 
-header h1 {
-  font-size: 34px;
-  margin-bottom: 10px;
+.subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
 }
 
-header p {
-  color: #666;
-  margin: 0;
-}
-
-.search-box {
-  display: flex;
-  gap: 10px;
-  margin: 25px 0;
+.searchArea {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
 }
 
 #searchInput {
-  flex: 1;
-  padding: 16px 18px;
-  border: 2px solid #ddd;
-  border-radius: 12px;
-  font-size: 17px;
-  outline: none;
+    flex: 1;
+    padding: 16px;
+    font-size: 17px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    outline: none;
 }
 
 #searchInput:focus {
-  border-color: #667eea;
+    border-color: #667eea;
 }
 
-button {
-  border: none;
-  border-radius: 12px;
-  padding: 0 24px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
+.searchButton {
+    padding: 0 25px;
+    border: none;
+    border-radius: 12px;
+    background: #667eea;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-.search-btn {
-  background: #667eea;
-  color: white;
+.searchButton:hover {
+    background: #5365d8;
 }
 
-.search-btn:hover {
-  background: #5365d8;
+.history {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 25px;
 }
 
-.quick-search {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 25px;
+.history button {
+    border: 1px solid #ddd;
+    background: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
 }
 
-.quick-search button {
-  background: white;
-  border: 1px solid #ddd;
-  padding: 9px 14px;
-  font-size: 14px;
+.history button:hover {
+    background: #667eea;
+    color: white;
 }
 
-.quick-search button:hover {
-  background: #667eea;
-  color: white;
+.current {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
 }
 
-.result-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 25px 0 15px;
+.currentTitle {
+    font-size: 14px;
+    color: #888;
 }
 
-.result-info h2 {
-  margin: 0;
-  font-size: 21px;
+.currentKeyword {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 5px;
 }
 
-.count {
-  color: #667eea;
-  font-weight: bold;
+.resultTitle {
+    margin: 25px 0 15px;
 }
 
 .results {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 15px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
 }
 
 .card {
-  background: white;
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
-  transition: 0.2s;
-  cursor: pointer;
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.05);
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transform: translateY(-4px);
+    border-color: #667eea;
 }
 
-.card-title {
-  font-size: 18px;
-  font-weight: bold;
-  margin-bottom: 10px;
+.card .keyword {
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 8px;
 }
 
-.tag {
-  display: inline-block;
-  background: #eef0ff;
-  color: #5969d8;
-  border-radius: 20px;
-  padding: 5px 10px;
-  font-size: 12px;
-  margin-bottom: 10px;
+.card .category {
+    display: inline-block;
+    font-size: 12px;
+    background: #eef0ff;
+    color: #5969d8;
+    padding: 5px 9px;
+    border-radius: 20px;
+    margin-bottom: 10px;
 }
 
-.card p {
-  color: #666;
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 0;
+.card .description {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.5;
 }
 
 .empty {
-  text-align: center;
-  background: white;
-  border-radius: 16px;
-  padding: 45px 20px;
-  color: #777;
+    background: white;
+    padding: 50px;
+    text-align: center;
+    border-radius: 15px;
+    color: #888;
 }
 
-footer {
-  text-align: center;
-  margin-top: 45px;
-  color: #999;
-  font-size: 13px;
+.info {
+    margin-top: 40px;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.7;
 }
 
-@media (max-width: 600px) {
-  header h1 {
-    font-size: 27px;
-  }
+@media(max-width:600px) {
 
-  .search-box {
-    flex-direction: column;
-  }
+    .searchArea {
+        flex-direction: column;
+    }
 
-  .search-btn {
-    height: 50px;
-  }
+    .searchButton {
+        height: 50px;
+    }
+
+    .currentKeyword {
+        font-size: 23px;
+    }
+
 }
+
 </style>
 </head>
+
 
 <body>
 
 <div class="container">
 
-<header>
-  <h1>🔎 유튜브 연관검색어 탐색기</h1>
-  <p>관심 있는 키워드를 검색하면 연결된 다양한 주제를 찾아볼 수 있습니다.</p>
-</header>
+<h1>🔎 연관검색어 탐색기</h1>
 
-<div class="search-box">
-  <input
-    type="text"
+<div class="subtitle">
+검색어를 입력하고 연관된 주제를 계속 탐색해 보세요.
+</div>
+
+
+<!-- 검색창 -->
+
+<div class="searchArea">
+
+<input
     id="searchInput"
-    placeholder="예: 삼국지, 야구, 심야괴담회, 오타니..."
-    onkeydown="if(event.key === 'Enter') search()"
-  >
-  <button class="search-btn" onclick="search()">검색</button>
-</div>
+    placeholder="예: 삼국지, 야구, 심야괴담회..."
+>
 
-<div class="quick-search">
-  <button onclick="quick('심야괴담회')">👻 심야괴담회</button>
-  <button onclick="quick('삼국지')">⚔️ 삼국지</button>
-  <button onclick="quick('야구')">⚾ 야구</button>
-  <button onclick="quick('축구')">⚽ 축구</button>
-  <button onclick="quick('역사')">🏛️ 역사</button>
-  <button onclick="quick('게임')">🎮 게임</button>
-  <button onclick="quick('영화')">🎬 영화</button>
-  <button onclick="quick('AI')">🤖 AI</button>
-  <button onclick="quick('추리')">🕵️ 추리</button>
-</div>
-
-<div class="result-info">
-  <h2 id="resultTitle">추천 연관검색어</h2>
-  <div class="count" id="resultCount"></div>
-</div>
-
-<div id="results" class="results"></div>
-
-<footer>
-  개인 학습·탐색용 연관검색어 데이터베이스
-</footer>
+<button
+    class="searchButton"
+    onclick="searchKeyword()"
+>
+검색
+</button>
 
 </div>
+
+
+<!-- 검색 기록 -->
+
+<div
+    class="history"
+    id="history"
+></div>
+
+
+<!-- 현재 검색어 -->
+
+<div
+    class="current"
+    id="currentBox"
+    style="display:none;"
+>
+
+<div class="currentTitle">
+현재 검색어
+</div>
+
+<div
+    class="currentKeyword"
+    id="currentKeyword"
+></div>
+
+</div>
+
+
+<h2
+    class="resultTitle"
+    id="resultTitle"
+>
+연관검색어
+</h2>
+
+
+<!-- 결과 -->
+
+<div
+    class="results"
+    id="results"
+></div>
+
+
+<div class="info">
+
+<b>사용 방법</b><br>
+
+① 검색어를 입력합니다.<br>
+② 연관검색어가 나타납니다.<br>
+③ 연관검색어를 클릭하면 그 단어를 다시 검색합니다.<br>
+④ 검색을 계속하면서 관심사의 연결 관계를 탐색할 수 있습니다.
+
+</div>
+
+</div>
+
+
 
 <script>
 
-/* =========================================================
-   연관검색어 데이터베이스
-   ========================================================= */
+/* =====================================================
+   연관검색어 데이터
+===================================================== */
 
-const data = {
+const relations = {
 
-  /* 👻 공포 / 괴담 */
-  "심야괴담회": [
-    ["괴담", "공포", "귀신과 관련된 다양한 이야기"],
-    ["귀신", "공포", "한국 괴담에서 자주 등장하는 소재"],
-    ["무서운 이야기", "공포", "잠들기 전에 듣기 좋은(?) 무서운 이야기"],
-    ["도시괴담", "괴담", "도시에서 전해지는 기묘한 이야기"],
-    ["학교괴담", "괴담", "학교를 배경으로 한 공포 이야기"],
-    ["폐가", "공포", "폐건물과 관련된 괴담"],
-    ["흉가", "공포", "흉가 체험과 관련된 콘텐츠"],
-    ["미스터리", "추리", "설명하기 어려운 사건과 현상"],
-    ["공포영화", "영화", "한국과 해외의 공포영화"],
-    ["오컬트", "미스터리", "초자연적인 현상을 다루는 콘텐츠"],
-    ["전설", "역사", "옛날부터 전해 내려오는 이야기"],
-    ["민속신앙", "문화", "한국의 전통적인 민속 이야기"],
-    ["귀신 목격담", "괴담", "실제 경험을 바탕으로 한 이야기"],
-    ["무서운 실화", "미스터리", "실화를 바탕으로 한 공포 이야기"],
-    ["심령사진", "미스터리", "기묘한 사진과 영상"],
-    ["도시전설", "괴담", "현대에 전해지는 전설"],
-    ["괴담 유튜브", "유튜브", "괴담을 다루는 유튜브 콘텐츠"],
-    ["공포 라디오", "공포", "라디오 형식으로 듣는 괴담"],
-    ["일본 괴담", "괴담", "일본에서 전해지는 괴담"],
-    ["한국 괴담", "괴담", "한국의 전통 괴담"],
-    ["세계 괴담", "괴담", "세계 각국의 무서운 이야기"],
-    ["미제사건", "미스터리", "해결되지 않은 사건"],
-    ["실종사건", "미스터리", "미스터리한 실종 사건"],
-    ["연쇄사건", "범죄", "연속적으로 발생한 사건"],
-    ["추리소설", "추리", "미스터리와 범죄를 다룬 소설"],
-    ["셜록 홈즈", "추리", "대표적인 탐정 캐릭터"],
-    ["공포 게임", "게임", "공포를 소재로 한 게임"],
-    ["호러 게임", "게임", "공포 장르 게임"],
-    ["심야괴담회 레전드", "괴담", "인상적인 괴담 이야기"]
-  ],
+    "삼국지": [
+        ["유비","인물","촉한의 중심 인물"],
+        ["조조","인물","위나라의 중심 인물"],
+        ["관우","인물","유비의 의형제"],
+        ["장비","인물","유비의 의형제"],
+        ["제갈량","인물","촉한의 대표적인 책사"],
+        ["사마의","인물","위나라의 책사"],
+        ["손권","인물","오나라의 군주"],
+        ["주유","인물","오나라의 명장"],
+        ["적벽대전","전투","삼국지의 대표적인 전투"],
+        ["관도대전","전투","조조와 원소의 전투"],
+        ["삼고초려","일화","제갈량을 찾아간 유비"],
+        ["도원결의","일화","유비·관우·장비의 결의"]
+    ],
 
-  /* ⚔️ 삼국지 */
-  "삼국지": [
-    ["유비", "삼국지", "촉한을 세운 인물"],
-    ["관우", "삼국지", "유비의 의형제이자 명장"],
-    ["장비", "삼국지", "유비의 의형제"],
-    ["조조", "삼국지", "위나라의 중심 인물"],
-    ["제갈량", "삼국지", "촉한의 대표적인 책사"],
-    ["사마의", "삼국지", "위나라의 책사이자 정치가"],
-    ["손권", "삼국지", "오나라의 군주"],
-    ["주유", "삼국지", "오나라의 명장"],
-    ["여포", "삼국지", "강력한 무장으로 유명한 인물"],
-    ["초선", "삼국지", "삼국지연의의 유명한 여성 인물"],
-    ["동탁", "삼국지", "후한 말기의 군벌"],
-    ["원소", "삼국지", "북방의 강력한 군벌"],
-    ["원술", "삼국지", "후한 말기의 군벌"],
-    ["마초", "삼국지", "서량의 명장"],
-    ["황충", "삼국지", "촉한의 오호대장군"],
-    ["조운", "삼국지", "촉한의 명장"],
-    ["위연", "삼국지", "촉한의 장수"],
-    ["방통", "삼국지", "촉한의 책사"],
-    ["곽가", "삼국지", "조조의 책사"],
-    ["순욱", "삼국지", "위나라의 대표적인 책사"],
-    ["적벽대전", "삼국지", "유명한 대규모 전투"],
-    ["관도대전", "삼국지", "조조와 원소의 대결"],
-    ["이릉대전", "삼국지", "촉과 오의 전투"],
-    ["한중전투", "삼국지", "한중을 둘러싼 전투"],
-    ["삼고초려", "삼국지", "유비가 제갈량을 찾아간 이야기"],
-    ["도원결의", "삼국지", "유비·관우·장비의 결의"],
-    ["읍참마속", "삼국지", "제갈량과 마속의 일화"],
-    ["출사표", "삼국지", "제갈량의 유명한 글"],
-    ["촉한", "중국사", "삼국시대 촉의 국가"],
-    ["위나라", "중국사", "삼국시대 위의 국가"],
-    ["오나라", "중국사", "삼국시대 오의 국가"],
-    ["진나라", "중국사", "삼국을 통일한 왕조"],
-    ["삼국지 게임", "게임", "삼국지를 소재로 한 게임"],
-    ["삼국지 만화", "만화", "삼국지를 만화로 재구성한 작품"],
-    ["삼국지 소설", "소설", "삼국지연의"],
-    ["중국 역사", "역사", "중국의 고대 및 중세 역사"],
-    ["한나라", "중국사", "삼국시대 이전의 왕조"],
-    ["황건적", "삼국지", "후한 말기의 농민 반란"],
-    ["오장원", "삼국지", "제갈량과 관련된 장소"],
-    ["낙양", "중국사", "중국의 역사적 도시"],
-    ["장안", "중국사", "중국 고대의 수도"]
-  ],
+    "제갈량": [
+        ["삼국지","역사","중국 삼국시대 이야기"],
+        ["유비","인물","제갈량을 등용한 군주"],
+        ["방통","인물","촉한의 책사"],
+        ["출사표","문학","제갈량의 유명한 글"],
+        ["오장원","역사","제갈량과 관련된 장소"],
+        ["촉한","국가","삼국시대 촉"],
+        ["적벽대전","전투","삼국지의 대표 전투"],
+        ["사마의","인물","제갈량과 대립한 인물"],
+        ["삼고초려","일화","제갈량 등용과 관련된 이야기"],
+        ["병법","전략","전쟁 전략과 전술"]
+    ],
 
-  /* ⚾ 야구 */
-  "야구": [
-    ["MLB", "야구", "미국 프로야구"],
-    ["KBO", "야구", "한국 프로야구"],
-    ["LA 다저스", "MLB", "미국 프로야구 명문 구단"],
-    ["오타니 쇼헤이", "MLB", "투타겸업으로 유명한 선수"],
-    ["류현진", "야구", "한국 출신 메이저리거"],
-    ["김하성", "야구", "한국 출신 내야수"],
-    ["이정후", "야구", "한국 출신 외야수"],
-    ["다르빗슈", "MLB", "일본 출신 투수"],
-    ["애런 저지", "MLB", "뉴욕 양키스의 강타자"],
-    ["무키 베츠", "MLB", "LA 다저스의 스타 선수"],
-    ["프리먼", "MLB", "LA 다저스의 강타자"],
-    ["맥스 먼시", "MLB", "내야수"],
-    ["홈런", "야구", "야구의 대표적인 공격 기록"],
-    ["투수", "야구", "공을 던지는 포지션"],
-    ["타자", "야구", "타격을 담당하는 선수"],
-    ["포수", "야구", "투수의 공을 받는 선수"],
-    ["유격수", "야구", "내야 수비의 핵심 포지션"],
-    ["2루수", "야구", "내야 포지션"],
-    ["3루수", "야구", "내야 포지션"],
-    ["외야수", "야구", "외야를 담당하는 선수"],
-    ["도루", "야구", "베이스를 훔치는 플레이"],
-    ["병살", "야구", "한 번의 플레이로 두 개의 아웃을 잡는 것"],
-    ["끝내기", "야구", "경기를 마지막 순간에 결정하는 플레이"],
-    ["노히트노런", "야구", "안타를 허용하지 않는 투구 기록"],
-    ["퍼펙트게임", "야구", "주자를 한 명도 내보내지 않는 경기"],
-    ["월드시리즈", "MLB", "메이저리그 최종 우승 결정전"],
-    ["올스타전", "야구", "각 리그의 대표 선수들이 출전하는 경기"],
-    ["야구장", "야구", "야구 경기가 열리는 경기장"],
-    ["야구 규칙", "야구", "야구의 경기 규칙"],
-    ["야구 하이라이트", "야구", "주요 경기 장면 모음"]
-  ],
+    "유비": [
+        ["삼국지","역사","삼국시대 이야기"],
+        ["관우","인물","유비의 의형제"],
+        ["장비","인물","유비의 의형제"],
+        ["제갈량","인물","유비가 등용한 책사"],
+        ["촉한","국가","유비가 세운 나라"],
+        ["도원결의","일화","유비·관우·장비의 결의"],
+        ["삼고초려","일화","제갈량을 찾아간 이야기"],
+        ["조조","인물","유비와 대립한 인물"],
+        ["손권","인물","오나라의 군주"]
+    ],
 
-  /* ⚽ 축구 */
-  "축구": [
-    ["손흥민", "축구", "한국 축구 대표 선수"],
-    ["이강인", "축구", "한국 축구 선수"],
-    ["김민재", "축구", "한국 대표 수비수"],
-    ["토트넘", "축구", "잉글랜드 프리미어리그 구단"],
-    ["맨체스터 유나이티드", "축구", "잉글랜드 명문 구단"],
-    ["맨체스터 시티", "축구", "잉글랜드 강팀"],
-    ["리버풀", "축구", "잉글랜드 명문 구단"],
-    ["아스널", "축구", "잉글랜드 명문 구단"],
-    ["레알 마드리드", "축구", "스페인 명문 구단"],
-    ["바르셀로나", "축구", "스페인 명문 구단"],
-    ["챔피언스리그", "축구", "유럽 최고의 클럽 대항전"],
-    ["월드컵", "축구", "세계적인 국가대표 대회"],
-    ["프리미어리그", "축구", "잉글랜드 프로축구 리그"],
-    ["라리가", "축구", "스페인 프로축구 리그"],
-    ["세리에A", "축구", "이탈리아 프로축구 리그"],
-    ["분데스리가", "축구", "독일 프로축구 리그"],
-    ["축구 전술", "축구", "경기 전술 분석"],
-    ["축구 하이라이트", "축구", "경기 주요 장면"],
-    ["골", "축구", "득점 장면"],
-    ["프리킥", "축구", "반칙 이후 주어지는 킥"],
-    ["승부차기", "축구", "무승부 경기의 승패 결정 방식"]
-  ],
+    "조조": [
+        ["삼국지","역사","삼국시대 이야기"],
+        ["위나라","국가","조조를 중심으로 발전한 국가"],
+        ["관도대전","전투","원소와 벌인 전투"],
+        ["적벽대전","전투","조조가 패배한 대표 전투"],
+        ["곽가","인물","조조의 책사"],
+        ["순욱","인물","조조의 핵심 참모"],
+        ["유비","인물","조조와 대립한 인물"],
+        ["손권","인물","오나라의 군주"]
+    ],
 
-  /* 🎮 게임 */
-  "게임": [
-    ["로블록스", "게임", "사용자가 다양한 게임을 즐기는 플랫폼"],
-    ["브롤스타즈", "게임", "모바일 액션 게임"],
-    ["블루 아카이브", "게임", "캐릭터 중심 모바일 게임"],
-    ["역전재판", "게임", "법정 추리 어드벤처 게임"],
-    ["마인크래프트", "게임", "샌드박스 게임"],
-    ["포켓몬", "게임", "대표적인 게임 시리즈"],
-    ["닌텐도", "게임", "게임기 및 게임 제작사"],
-    ["스팀", "게임", "PC 게임 플랫폼"],
-    ["공포게임", "게임", "공포 장르 게임"],
-    ["추리게임", "게임", "추리와 퍼즐을 중심으로 하는 게임"],
-    ["퍼즐게임", "게임", "논리와 문제 해결을 활용하는 게임"],
-    ["전략게임", "게임", "전략적 판단이 중요한 게임"],
-    ["RPG", "게임", "역할 수행형 게임 장르"],
-    ["게임 추천", "게임", "새로운 게임을 찾는 콘텐츠"],
-    ["게임 리뷰", "게임", "게임의 특징과 장단점 분석"],
-    ["게임 공략", "게임", "게임 진행 방법을 설명하는 콘텐츠"]
-  ],
 
-  /* 🏛️ 역사 */
-  "역사": [
-    ["한국사", "역사", "한국의 역사"],
-    ["조선시대", "한국사", "조선 왕조의 역사"],
-    ["고려시대", "한국사", "고려 왕조의 역사"],
-    ["삼국시대", "한국사", "고구려·백제·신라의 역사"],
-    ["고구려", "한국사", "고대 한국의 국가"],
-    ["백제", "한국사", "고대 한국의 국가"],
-    ["신라", "한국사", "삼국 중 하나"],
-    ["세종대왕", "한국사", "조선의 대표적인 왕"],
-    ["이순신", "한국사", "임진왜란 당시의 장군"],
-    ["임진왜란", "한국사", "조선과 일본 사이의 전쟁"],
-    ["병자호란", "한국사", "조선과 후금·청의 전쟁"],
-    ["정조", "조선시대", "조선 후기의 왕"],
-    ["영조", "조선시대", "조선 후기의 왕"],
-    ["광개토대왕", "고구려", "고구려의 대표적인 왕"],
-    ["장보고", "한국사", "통일신라 시대의 해상 세력"],
-    ["독립운동", "한국사", "한국의 독립을 위한 활동"],
-    ["3·1운동", "한국사", "1919년 독립운동"],
-    ["6·10만세운동", "한국사", "1926년 독립운동"],
-    ["대한민국 임시정부", "한국사", "독립운동의 중심 조직"],
-    ["세계사", "역사", "세계 각국의 역사"],
-    ["로마제국", "세계사", "고대 유럽의 대표적인 제국"],
-    ["이집트 문명", "세계사", "고대 문명"],
-    ["산업혁명", "세계사", "근대 산업과 사회의 변화"],
-    ["세계대전", "세계사", "20세기 세계사"],
-    ["중국사", "세계사", "중국의 역사"],
-    ["삼국지", "중국사", "중국 삼국시대 관련 콘텐츠"]
-  ],
+    /* =========================
+       심야괴담회
+    ========================= */
 
-  /* 🎬 영화 */
-  "영화": [
-    ["한국영화", "영화", "한국에서 제작된 영화"],
-    ["공포영화", "영화", "공포 장르 영화"],
-    ["액션영화", "영화", "액션 장르 영화"],
-    ["SF영화", "영화", "과학기술과 미래를 다루는 영화"],
-    ["코미디영화", "영화", "웃음과 유머를 중심으로 하는 영화"],
-    ["스릴러", "영화", "긴장감과 suspense를 중심으로 하는 장르"],
-    ["추리영화", "영화", "사건의 진실을 추적하는 영화"],
-    ["역사영화", "영화", "역사적 사건을 소재로 한 영화"],
-    ["영화 추천", "영화", "볼 만한 영화를 찾는 콘텐츠"],
-    ["영화 리뷰", "영화", "영화에 대한 분석과 평가"],
-    ["영화 명장면", "영화", "인상적인 영화 장면"],
-    ["넷플릭스 영화", "OTT", "넷플릭스에서 볼 수 있는 영화"]
-  ],
+    "심야괴담회": [
+        ["괴담","공포","무서운 이야기"],
+        ["귀신","공포","초자연적인 존재"],
+        ["학교괴담","괴담","학교를 배경으로 한 이야기"],
+        ["도시괴담","괴담","도시에서 전해지는 괴담"],
+        ["폐가","공포","버려진 건물과 관련된 이야기"],
+        ["흉가","공포","공포 체험 장소"],
+        ["미스터리","추리","설명하기 어려운 사건"],
+        ["공포영화","영화","공포 장르 영화"],
+        ["오컬트","공포","초자연적 현상을 다루는 장르"],
+        ["도시전설","괴담","현대에 전해지는 전설"],
+        ["무서운 실화","공포","실화를 소재로 한 이야기"],
+        ["미제사건","미스터리","해결되지 않은 사건"]
+    ],
 
-  /* 📺 드라마 */
-  "드라마": [
-    ["한국드라마", "드라마", "한국에서 제작된 드라마"],
-    ["사극", "드라마", "역사적 시대를 배경으로 하는 드라마"],
-    ["로맨스", "드라마", "사랑을 중심으로 하는 장르"],
-    ["스릴러 드라마", "드라마", "긴장감 있는 드라마"],
-    ["범죄 드라마", "드라마", "범죄 사건을 다루는 드라마"],
-    ["미스터리 드라마", "드라마", "미스터리 사건을 다루는 드라마"],
-    ["넷플릭스 드라마", "OTT", "넷플릭스 오리지널 및 인기 드라마"],
-    ["드라마 추천", "드라마", "볼 만한 드라마 추천"],
-    ["드라마 명장면", "드라마", "인상적인 드라마 장면"]
-  ],
+    "괴담": [
+        ["심야괴담회","방송","괴담 관련 방송"],
+        ["귀신","공포","초자연적 존재"],
+        ["도시괴담","괴담","도시에서 전해지는 이야기"],
+        ["학교괴담","괴담","학교를 배경으로 한 괴담"],
+        ["일본괴담","괴담","일본에서 전해지는 이야기"],
+        ["한국괴담","괴담","한국의 전통 괴담"],
+        ["공포영화","영화","공포 장르"],
+        ["오컬트","공포","초자연적 현상"],
+        ["미스터리","추리","기묘한 사건"],
+        ["도시전설","괴담","현대의 전설"]
+    ],
 
-  /* 🎤 예능 */
-  "예능": [
-    ["런닝맨", "예능", "대표적인 한국 예능 프로그램"],
-    ["무한도전", "예능", "한국의 대표적인 예능 프로그램"],
-    ["나 혼자 산다", "예능", "일상을 관찰하는 예능"],
-    ["유 퀴즈 온 더 블럭", "예능", "인터뷰 중심 예능"],
-    ["전지적 참견 시점", "예능", "연예인의 일상을 다루는 프로그램"],
-    ["놀면 뭐하니", "예능", "다양한 프로젝트형 예능"],
-    ["예능 레전드", "예능", "인상적인 예능 장면"],
-    ["예능 웃긴 장면", "예능", "재미있는 예능 영상"]
-  ],
 
-  /* 🤖 AI / 과학 */
-  "AI": [
-    ["인공지능", "AI", "인공지능 기술"],
-    ["ChatGPT", "AI", "대화형 인공지능"],
-    ["생성형 AI", "AI", "텍스트·이미지 등을 생성하는 AI"],
-    ["AI 교육", "교육", "교육에 활용되는 인공지능"],
-    ["AI 그림", "AI", "인공지능 이미지 생성"],
-    ["AI 영상", "AI", "인공지능을 활용한 영상 제작"],
-    ["AI 음악", "AI", "인공지능 음악 생성"],
-    ["로봇", "과학", "인공지능과 로봇 기술"],
-    ["미래기술", "과학", "미래의 기술 변화"],
-    ["과학", "과학", "자연과 기술을 탐구하는 분야"],
-    ["우주", "과학", "천문학과 우주 탐사"],
-    ["블랙홀", "과학", "천체물리학의 대표적인 주제"],
-    ["외계인", "과학", "외계 생명체와 관련된 주제"],
-    ["뇌과학", "과학", "인간의 뇌를 연구하는 분야"],
-    ["심리학", "학문", "인간의 행동과 마음을 연구하는 분야"]
-  ],
+    /* =========================
+       야구
+    ========================= */
 
-  /* 🕵️ 추리 */
-  "추리": [
-    ["셜록 홈즈", "추리", "대표적인 탐정 캐릭터"],
-    ["명탐정 코난", "추리", "대표적인 추리 만화·애니메이션"],
-    ["역전재판", "게임", "법정 추리 게임"],
-    ["미제사건", "미스터리", "해결되지 않은 사건"],
-    ["미스터리", "추리", "기묘하고 설명하기 어려운 사건"],
-    ["범죄심리", "심리학", "범죄자의 행동과 심리를 분석"],
-    ["탐정", "추리", "사건을 조사하고 해결하는 사람"],
-    ["추리소설", "소설", "추리 장르 소설"],
-    ["방탈출", "게임", "퍼즐과 추리를 활용한 체험"],
-    ["논리퍼즐", "퍼즐", "논리적 사고를 이용한 문제"],
-    ["사건파일", "미스터리", "사건을 분석하는 콘텐츠"],
-    ["탐정게임", "게임", "추리와 탐색을 중심으로 하는 게임"]
-  ]
+    "야구": [
+        ["MLB","야구","미국 프로야구"],
+        ["KBO","야구","한국 프로야구"],
+        ["LA 다저스","구단","메이저리그 구단"],
+        ["오타니 쇼헤이","선수","투타겸업 선수"],
+        ["류현진","선수","한국 출신 투수"],
+        ["김하성","선수","한국 출신 내야수"],
+        ["이정후","선수","한국 출신 외야수"],
+        ["무키 베츠","선수","LA 다저스 선수"],
+        ["프레디 프리먼","선수","LA 다저스 선수"],
+        ["홈런","기록","대표적인 공격 기록"],
+        ["월드시리즈","대회","MLB 최종 우승 결정전"],
+        ["야구 하이라이트","영상","경기 주요 장면"]
+    ],
+
+    "MLB": [
+        ["야구","스포츠","야구 경기"],
+        ["LA 다저스","구단","메이저리그 구단"],
+        ["뉴욕 양키스","구단","메이저리그 명문 구단"],
+        ["오타니 쇼헤이","선수","투타겸업 선수"],
+        ["김하성","선수","한국 출신 선수"],
+        ["이정후","선수","한국 출신 선수"],
+        ["류현진","선수","한국 출신 투수"],
+        ["월드시리즈","대회","MLB 우승 결정전"],
+        ["홈런","기록","야구의 대표 기록"]
+    ],
+
+
+    /* =========================
+       축구
+    ========================= */
+
+    "축구": [
+        ["손흥민","선수","한국 축구 대표 선수"],
+        ["이강인","선수","한국 축구 선수"],
+        ["김민재","선수","한국 대표 수비수"],
+        ["토트넘","구단","잉글랜드 축구 구단"],
+        ["맨체스터 시티","구단","잉글랜드 축구 구단"],
+        ["리버풀","구단","잉글랜드 축구 구단"],
+        ["레알 마드리드","구단","스페인 명문 구단"],
+        ["바르셀로나","구단","스페인 명문 구단"],
+        ["월드컵","대회","세계 국가대표 축구 대회"],
+        ["챔피언스리그","대회","유럽 클럽 대항전"],
+        ["프리미어리그","리그","잉글랜드 프로축구"],
+        ["축구 전술","전술","축구 경기 전략"]
+    ],
+
+
+    /* =========================
+       게임
+    ========================= */
+
+    "게임": [
+        ["로블록스","게임","다양한 게임을 즐길 수 있는 플랫폼"],
+        ["브롤스타즈","게임","모바일 액션 게임"],
+        ["마인크래프트","게임","샌드박스 게임"],
+        ["포켓몬","게임","대표적인 게임 시리즈"],
+        ["역전재판","추리게임","법정 추리 게임"],
+        ["공포게임","장르","공포 장르 게임"],
+        ["추리게임","장르","추리와 퍼즐 게임"],
+        ["퍼즐게임","장르","논리적 사고를 활용하는 게임"],
+        ["RPG","장르","역할 수행형 게임"],
+        ["닌텐도","회사","게임기 및 게임 제작사"]
+    ],
+
+
+    /* =========================
+       역사
+    ========================= */
+
+    "역사": [
+        ["한국사","역사","한국의 역사"],
+        ["조선시대","시대","조선 왕조의 역사"],
+        ["고려시대","시대","고려 왕조의 역사"],
+        ["삼국시대","시대","고구려·백제·신라"],
+        ["세종대왕","인물","조선의 왕"],
+        ["이순신","인물","임진왜란의 장군"],
+        ["임진왜란","전쟁","조선과 일본의 전쟁"],
+        ["병자호란","전쟁","조선과 청의 전쟁"],
+        ["3·1운동","독립운동","1919년 독립운동"],
+        ["6·10만세운동","독립운동","1926년 독립운동"],
+        ["독립운동","역사","한국의 독립을 위한 활동"],
+        ["중국사","세계사","중국의 역사"],
+        ["삼국지","중국사","중국 삼국시대"]
+    ],
+
+
+    /* =========================
+       영화
+    ========================= */
+
+    "영화": [
+        ["한국영화","영화","한국에서 제작된 영화"],
+        ["공포영화","장르","공포 장르"],
+        ["액션영화","장르","액션 장르"],
+        ["SF영화","장르","과학과 미래를 소재로 한 영화"],
+        ["추리영화","장르","사건을 추적하는 영화"],
+        ["스릴러","장르","긴장감을 중심으로 한 영화"],
+        ["역사영화","장르","역사적 사건을 다룬 영화"],
+        ["영화 추천","추천","볼 만한 영화"],
+        ["영화 리뷰","리뷰","영화 분석"],
+        ["넷플릭스 영화","OTT","온라인 영화 콘텐츠"]
+    ],
+
+
+    /* =========================
+       AI
+    ========================= */
+
+    "AI": [
+        ["인공지능","기술","인공지능 기술"],
+        ["ChatGPT","AI","대화형 인공지능"],
+        ["생성형 AI","AI","콘텐츠를 생성하는 인공지능"],
+        ["AI 교육","교육","교육에 활용되는 AI"],
+        ["AI 그림","AI","이미지 생성 AI"],
+        ["AI 영상","AI","영상 제작 AI"],
+        ["AI 음악","AI","음악 생성 AI"],
+        ["로봇","과학","인공지능과 로봇"],
+        ["미래기술","과학","미래의 기술"],
+        ["뇌과학","과학","인간의 뇌를 연구하는 학문"]
+    ],
+
+
+    /* =========================
+       추리
+    ========================= */
+
+    "추리": [
+        ["셜록 홈즈","탐정","유명한 탐정 캐릭터"],
+        ["명탐정 코난","만화","대표적인 추리 만화"],
+        ["역전재판","게임","법정 추리 게임"],
+        ["미제사건","사건","해결되지 않은 사건"],
+        ["범죄심리","심리학","범죄자의 심리를 분석"],
+        ["탐정","직업","사건을 조사하는 사람"],
+        ["추리소설","문학","추리 장르 소설"],
+        ["방탈출","게임","퍼즐과 추리를 활용한 게임"],
+        ["논리퍼즐","퍼즐","논리적 사고 문제"],
+        ["미스터리","장르","기묘한 사건"]
+    ]
+
 };
 
 
-/* =========================================================
-   모든 데이터를 하나로 합치기
-   ========================================================= */
-
-let allItems = [];
-
-Object.keys(data).forEach(category => {
-  data[category].forEach(item => {
-    allItems.push({
-      keyword: item[0],
-      type: item[1],
-      description: item[2],
-      source: category
-    });
-  });
-});
-
-
-/* =========================================================
+/* =====================================================
    검색
-   ========================================================= */
+===================================================== */
 
-function search() {
+function searchKeyword() {
 
-  const input = document
-    .getElementById("searchInput")
-    .value
-    .trim();
+    const input =
+        document
+        .getElementById("searchInput")
+        .value
+        .trim();
 
-  if (!input) {
-    showDefault();
-    return;
-  }
+    if(input === "") {
 
-  const results = findRelated(input);
+        alert("검색어를 입력해주세요.");
 
-  document.getElementById("resultTitle").textContent =
-    `"${input}" 연관검색어`;
+        return;
+    }
 
-  document.getElementById("resultCount").textContent =
-    `${results.length}개`;
+    showKeyword(input);
 
-  render(results);
 }
 
 
-/* =========================================================
+/* =====================================================
+   검색어 표시
+===================================================== */
+
+function showKeyword(keyword) {
+
+    document
+    .getElementById("currentBox")
+    .style.display = "block";
+
+    document
+    .getElementById("currentKeyword")
+    .textContent = keyword;
+
+    document
+    .getElementById("resultTitle")
+    .textContent = `"${keyword}"의 연관검색어`;
+
+    addHistory(keyword);
+
+    findRelations(keyword);
+
+}
+
+
+/* =====================================================
    연관검색어 찾기
-   ========================================================= */
+===================================================== */
 
-function findRelated(input) {
+function findRelations(keyword) {
 
-  let results = [];
+    const results =
+        document.getElementById("results");
 
-  const normalized = input.toLowerCase();
+    results.innerHTML = "";
 
-  /* 1. 해당 카테고리 직접 검색 */
-  Object.keys(data).forEach(category => {
+    let list = [];
 
-    if (
-      category.toLowerCase().includes(normalized) ||
-      normalized.includes(category.toLowerCase())
-    ) {
 
-      data[category].forEach(item => {
+    /*
+       정확히 일치하는 데이터가 있으면
+       그 데이터의 연관검색어를 보여줌
+    */
 
-        results.push({
-          keyword: item[0],
-          type: item[1],
-          description: item[2],
-          source: category
+    if(relations[keyword]) {
+
+        list = relations[keyword];
+
+    }
+
+    else {
+
+        /*
+           부분적으로 검색어가 포함된 경우
+           관련 데이터들을 찾아줌
+        */
+
+        Object.keys(relations).forEach(key => {
+
+            if(
+                key.includes(keyword) ||
+                keyword.includes(key)
+            ) {
+
+                list = list.concat(
+                    relations[key]
+                );
+
+            }
+
         });
 
-      });
-
-    }
-  });
-
-
-  /* 2. 개별 키워드 검색 */
-  allItems.forEach(item => {
-
-    const text =
-      `${item.keyword} ${item.type} ${item.description} ${item.source}`
-      .toLowerCase();
-
-    if (text.includes(normalized)) {
-      results.push(item);
     }
 
-  });
 
+    /*
+       그래도 없다면 모든 데이터에서
+       검색어가 포함된 항목을 찾아봄
+    */
 
-  /* 3. 중복 제거 */
-  const unique = [];
+    if(list.length === 0) {
 
-  const seen = new Set();
+        Object.keys(relations).forEach(key => {
 
-  results.forEach(item => {
+            relations[key].forEach(item => {
 
-    if (!seen.has(item.keyword)) {
+                const text =
+                    item[0] +
+                    item[1] +
+                    item[2];
 
-      seen.add(item.keyword);
-      unique.push(item);
+                if(text.includes(keyword)) {
+
+                    list.push(item);
+
+                }
+
+            });
+
+        });
 
     }
 
-  });
+
+    /* 중복 제거 */
+
+    const unique = [];
+
+    const seen = new Set();
+
+    list.forEach(item => {
+
+        if(!seen.has(item[0])) {
+
+            seen.add(item[0]);
+
+            unique.push(item);
+
+        }
+
+    });
 
 
-  /* 4. 검색 결과가 부족하면 다른 분야도 일부 보여줌 */
-  if (unique.length < 8) {
+    if(unique.length === 0) {
 
-    allItems
-      .filter(item => !seen.has(item.keyword))
-      .slice(0, 15)
-      .forEach(item => {
+        results.innerHTML = `
+            <div class="empty">
+                아직 이 검색어에 대한 연관검색어가 없습니다.<br><br>
+                다른 검색어를 입력해 보세요.
+            </div>
+        `;
 
-        unique.push(item);
+        return;
 
-      });
-
-  }
-
-  return unique.slice(0, 50);
-}
+    }
 
 
-/* =========================================================
-   결과 출력
-   ========================================================= */
+    /*
+       카드 생성
+    */
 
-function render(items) {
+    unique.forEach(item => {
 
-  const container =
-    document.getElementById("results");
+        const card =
+            document.createElement("div");
 
-  container.innerHTML = "";
+        card.className = "card";
 
-  if (!items.length) {
+        card.innerHTML = `
 
-    container.innerHTML = `
-      <div class="empty">
-        검색 결과가 없습니다.
-      </div>
-    `;
+            <div class="category">
+                ${item[1]}
+            </div>
 
-    return;
-  }
+            <div class="keyword">
+                ${item[0]}
+            </div>
 
+            <div class="description">
+                ${item[2]}
+            </div>
 
-  items.forEach(item => {
-
-    const card =
-      document.createElement("div");
-
-    card.className = "card";
-
-    card.innerHTML = `
-      <div class="tag">${item.type}</div>
-      <div class="card-title">
-        ${item.keyword}
-      </div>
-      <p>${item.description}</p>
-    `;
-
-    card.onclick = () => {
-
-      document.getElementById("searchInput").value =
-        item.keyword;
-
-      search();
-
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-
-    };
-
-    container.appendChild(card);
-
-  });
-
-}
+        `;
 
 
-/* =========================================================
-   빠른 검색
-   ========================================================= */
+        /*
+           ⭐ 핵심
+           연관검색어를 클릭하면
+           그 단어를 다시 검색한다.
+        */
 
-function quick(keyword) {
+        card.addEventListener(
+            "click",
+            function() {
 
-  document.getElementById("searchInput").value =
-    keyword;
+                document
+                .getElementById("searchInput")
+                .value = item[0];
 
-  search();
+                showKeyword(item[0]);
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+            }
+        );
+
+
+        results.appendChild(card);
+
+    });
 
 }
 
 
-/* =========================================================
-   처음 화면
-   ========================================================= */
+/* =====================================================
+   검색 기록
+===================================================== */
 
-function showDefault() {
+let searchHistory = [];
 
-  document.getElementById("resultTitle").textContent =
-    "추천 연관검색어";
 
-  document.getElementById("resultCount").textContent =
-    `${allItems.length}개 데이터`;
+function addHistory(keyword) {
 
-  const defaultItems = [
+    if(searchHistory.includes(keyword)) {
 
-    ...data["심야괴담회"].slice(0, 5),
-    ...data["삼국지"].slice(0, 5),
-    ...data["야구"].slice(0, 5),
-    ...data["축구"].slice(0, 5),
-    ...data["게임"].slice(0, 5)
+        searchHistory =
+            searchHistory.filter(
+                item => item !== keyword
+            );
 
-  ].map(item => ({
-    keyword: item[0],
-    type: item[1],
-    description: item[2],
-    source: ""
-  }));
+    }
 
-  render(defaultItems);
+    searchHistory.unshift(keyword);
+
+    searchHistory =
+        searchHistory.slice(0, 10);
+
+    renderHistory();
 
 }
 
-showDefault();
+
+function renderHistory() {
+
+    const history =
+        document.getElementById("history");
+
+    history.innerHTML = "";
+
+    searchHistory.forEach(keyword => {
+
+        const button =
+            document.createElement("button");
+
+        button.textContent = keyword;
+
+        button.onclick = function() {
+
+            document
+            .getElementById("searchInput")
+            .value = keyword;
+
+            showKeyword(keyword);
+
+        };
+
+        history.appendChild(button);
+
+    });
+
+}
+
+
+/* =====================================================
+   엔터키 검색
+===================================================== */
+
+document
+.getElementById("searchInput")
+.addEventListener(
+    "keydown",
+    function(event) {
+
+        if(event.key === "Enter") {
+
+            searchKeyword();
+
+        }
+
+    }
+);
 
 </script>
 
